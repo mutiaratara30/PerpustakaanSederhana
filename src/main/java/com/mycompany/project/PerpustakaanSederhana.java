@@ -9,20 +9,40 @@ package com.mycompany.project;
  * @author TOSHIBA
  */
 public class PerpustakaanSederhana {
-    
-    public static void main(String[] args) {
-        
-        Buku buku1 = new Buku("Laskar Pelangi", "Andrea Hirata", 2005);
-        
-        buku1.setJudul("Bumi");
-        buku1.setPenulis("Tere Liye");
-        buku1.setTahunTerbit(2014);
-        
-        buku1.tampilkanInfo();
-        
-        System.out.println("Judul melalui Getter : " + buku1.getJudul());
-        System.out.println("Penulis melalui Getter : " + buku1.getPenulis());
-        System.out.println("Tahun melalui Getter : " + buku1.getTahunTerbit());
 
-}
+    public static void main(String[] args) {
+
+        // Membuat objek buku
+        Buku buku1 = new Buku(
+                "Bumi", "Tere Liye", 2014
+        );
+
+        // Membuat objek buku digital
+        BukuDigital bukuDigital1 = new BukuDigital(
+                "Bumi Digital", "Tere Liye", 2014,
+                "PDF", 2.5
+        );
+
+        // Menguji method overloading
+        System.out.println("=== UJI OVERLOADING ===");
+        buku1.tampilkanInfo("Novel");
+
+        // Menguji upcasting dan polymorphism
+        System.out.println("\n=== UJI POLYMORPHISM ===");
+
+        BahanBacaan[] daftarBacaan = {
+            buku1,
+            bukuDigital1
+        };
+
+        for (BahanBacaan bacaan : daftarBacaan) {
+            bacaan.tampilkanInfo();
+            System.out.println();
+        }
+
+        // Menguji interface Peminjaman
+        System.out.println("=== UJI INTERFACE ===");
+        bukuDigital1.pinjam();
+        bukuDigital1.kembalikan();
+    }
 }

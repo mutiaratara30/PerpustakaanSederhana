@@ -9,16 +9,14 @@
  */
 package com.mycompany.project;
 
-public class BukuDigital extends Buku {
+public class BukuDigital extends Buku implements DapatDipinjam {
 
     private String formatFile;
     private double ukuranFile;
 
     public BukuDigital(String judul, String penulis, int tahunTerbit,
                        String formatFile, double ukuranFile) {
-
         super(judul, penulis, tahunTerbit);
-
         this.formatFile = formatFile;
         this.ukuranFile = ukuranFile;
     }
@@ -39,9 +37,20 @@ public class BukuDigital extends Buku {
         this.ukuranFile = ukuranFile;
     }
 
+    @Override
     public void tampilkanInfo() {
         super.tampilkanInfo();
         System.out.println("Format File  : " + formatFile);
         System.out.println("Ukuran File  : " + ukuranFile + " MB");
+    }
+
+    @Override
+    public void pinjam() {
+        System.out.println("Buku digital berhasil dipinjam.");
+    }
+
+    @Override
+    public void kembalikan() {
+        System.out.println("Buku digital berhasil dikembalikan.");
     }
 }

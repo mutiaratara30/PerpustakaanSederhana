@@ -4,54 +4,56 @@
  */
 package com.mycompany.project;
 
-/**
- *
- * @author TOSHIBA
- */
-public class Buku {
-    
- private String judul;
- private String penulis;
- private int tahunTerbit; 
- 
- Buku(String judul, String penulis, int tahunTerbit) {
-    this.judul = judul;
-    this.penulis = penulis;
-    this.tahunTerbit = tahunTerbit;
- }
-    public String getJudul() {
-    return judul;
-}
+public class Buku extends BahanBacaan {
 
-public String getPenulis() {
-    return penulis;
-}
+    private String judul;
+    private String penulis;
+    private int tahunTerbit;
 
-public int getTahunTerbit() {
-    return tahunTerbit;
-}
-
-public void setJudul(String judul) {
-    this.judul = judul;
-}
-
-public void setPenulis(String penulis) {
-    this.penulis = penulis;
-}
-
-public void setTahunTerbit(int tahunTerbit) {
-    if (tahunTerbit >= 0) {
+    public Buku(String judul, String penulis, int tahunTerbit) {
+        this.judul = judul;
+        this.penulis = penulis;
         this.tahunTerbit = tahunTerbit;
-    } else {
-        System.out.println("Tahun terbit tidak boleh negatif.");
     }
-}
-    
- 
- void tampilkanInfo() {
-    System.out.println("=== DATA BUKU ===");
-    System.out.println("Judul        : " + judul);
-    System.out.println("Penulis      : " + penulis);
-    System.out.println("Tahun Terbit : " + tahunTerbit);
-}
+
+    public String getJudul() {
+        return judul;
+    }
+
+    public String getPenulis() {
+        return penulis;
+    }
+
+    public int getTahunTerbit() {
+        return tahunTerbit;
+    }
+
+    public void setJudul(String judul) {
+        this.judul = judul;
+    }
+
+    public void setPenulis(String penulis) {
+        this.penulis = penulis;
+    }
+
+    public void setTahunTerbit(int tahunTerbit) {
+        if (tahunTerbit >= 0) {
+            this.tahunTerbit = tahunTerbit;
+        } else {
+            System.out.println("Tahun terbit tidak boleh negatif.");
+        }
+    }
+
+    @Override
+    public void tampilkanInfo() {
+        System.out.println("=== DATA BUKU ===");
+        System.out.println("Judul        : " + judul);
+        System.out.println("Penulis      : " + penulis);
+        System.out.println("Tahun Terbit : " + tahunTerbit);
+    }
+
+    public void tampilkanInfo(String kategori) {
+        tampilkanInfo();
+        System.out.println("Kategori     : " + kategori);
+    }
 }
