@@ -12,37 +12,64 @@ public class PerpustakaanSederhana {
 
     public static void main(String[] args) {
 
-        // Membuat objek buku
         Buku buku1 = new Buku(
-                "Bumi", "Tere Liye", 2014
+            "Bumi", "Tere Liye", 2014
         );
 
-        // Membuat objek buku digital
         BukuDigital bukuDigital1 = new BukuDigital(
-                "Bumi Digital", "Tere Liye", 2014,
-                "PDF", 2.5
+            "Bumi Digital", "Tere Liye",
+            2014, "PDF", 2.5
         );
 
-        // Menguji method overloading
-        System.out.println("=== UJI OVERLOADING ===");
-        buku1.tampilkanInfo("Novel");
+        // Menguji aggregation
+        System.out.println("=== AGGREGATION ===");
 
-        // Menguji upcasting dan polymorphism
-        System.out.println("\n=== UJI POLYMORPHISM ===");
+        Perpustakaan perpustakaan =
+            new Perpustakaan("Perpustakaan Sederhana");
 
-        BahanBacaan[] daftarBacaan = {
-            buku1,
-            bukuDigital1
-        };
+        perpustakaan.tambahBuku(buku1);
+        perpustakaan.tambahBuku(bukuDigital1);
 
-        for (BahanBacaan bacaan : daftarBacaan) {
-            bacaan.tampilkanInfo();
-            System.out.println();
+        perpustakaan.tampilkanDaftarBuku();
+
+        System.out.println("=== COMPOSITION ===");
+
+        Anggota anggota1 = new Anggota(
+            "Mutiara", "2507071001"
+        );
+
+        anggota1.tampilkanDataAnggota();
+
+        System.out.println("\n=== ASSOCIATION ===");
+
+        Petugas petugas1 = new Petugas("Andi");
+        petugas1.layaniAnggota(anggota1);
+
+        System.out.println("\n=== EXCEPTION HANDLING ===");
+
+        try {
+
+            System.out.println("Peminjaman pertama:");
+            bukuDigital1.pinjam();
+
+            System.out.println("\nPeminjaman kedua:");
+            bukuDigital1.pinjam();
+
+        } catch (PeminjamanTidakValidException e) {
+
+            System.out.println("Terjadi Exception: " + e.getMessage());
+
+        } finally {
+
+            System.out.println(
+                "Proses peminjaman selesai."
+            );
         }
 
-        // Menguji interface Peminjaman
-        System.out.println("=== UJI INTERFACE ===");
-        bukuDigital1.pinjam();
+        System.out.println("\n=== PENGEMBALIAN BUKU ===");
+
         bukuDigital1.kembalikan();
+
+        System.out.println("\nProgram selesai.");
     }
 }

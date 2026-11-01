@@ -3,14 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
 
-
 package com.mycompany.project;
 
 public interface DapatDipinjam {
 
-    void pinjam();
+    void pinjam() throws PeminjamanTidakValidException;
 
     void kembalikan();
-
 }
-
