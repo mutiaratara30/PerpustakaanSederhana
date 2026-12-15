@@ -1,6 +1,14 @@
+com\mycompany\project\Anggota.class
 com\mycompany\mavenproject1\PrimaryController.class
-com\mycompany\project\PerpustakaanSederhana.class
-module-info.class
+com\mycompany\project\PeminjamanTidakValidException.class
 com\mycompany\mavenproject1\App.class
 com\mycompany\project\Buku.class
+com\mycompany\project\BahanBacaan.class
+com\mycompany\project\Perpustakaan.class
 com\mycompany\mavenproject1\SecondaryController.class
+com\mycompany\project\DapatDipinjam.class
+com\mycompany\project\Petugas.class
+com\mycompany\project\PerpustakaanSederhana.class
+com\mycompany\project\Main.class
+com\mycompany\project\KartuAnggota.class
+com\mycompany\project\BukuDigital.class
